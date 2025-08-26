@@ -1,0 +1,225 @@
+{
+  "info": {
+    "_postman_id": "your-postman-id",
+    "name": "Expense Split Tracker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "users"]
+            },
+            "description": "Create a new user"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Groups",
+      "item": [
+        {
+          "name": "Create Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Trip to Paris\",\n    \"memberEmails\": [\n        \"john@example.com\",\n        \"jane@example.com\",\n        \"bob@example.com\"\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/groups",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "groups"]
+            },
+            "description": "Create a new group with members"
+          },
+          "response": []
+        },
+        {
+          "name": "Add Member to Group",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\": \"alice@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{groupId}}/members",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "groups", "{{groupId}}", "members"]
+            },
+            "description": "Add a new member to an existing group"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Expenses",
+      "item": [
+        {
+          "name": "Create Expense (Equal Split)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"description\": \"Dinner\",\n    \"amount\": 90,\n    \"paidBy\": \"{{userId}}\",\n    \"splitType\": \"equal\",\n    \"splits\": [\n        { \"user\": \"{{userId1}}\" },\n        { \"user\": \"{{userId2}}\" },\n        { \"user\": \"{{userId3}}\" }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{groupId}}/expenses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "groups", "{{groupId}}", "expenses"]
+            },
+            "description": "Create a new expense with equal split"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Expense (Exact Split)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"description\": \"Groceries\",\n    \"amount\": 100,\n    \"paidBy\": \"{{userId}}\",\n    \"splitType\": \"exact\",\n    \"splits\": [\n        { \"user\": \"{{userId1}}\", \"amountOwed\": 50 },\n        { \"user\": \"{{userId2}}\", \"amountOwed\": 30 },\n        { \"user\": \"{{userId3}}\", \"amountOwed\": 20 }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{groupId}}/expenses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "groups", "{{groupId}}", "expenses"]
+            },
+            "description": "Create a new expense with exact split"
+          },
+          "response": []
+        },
+        {
+          "name": "Create Expense (Percentage Split)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"description\": \"Hotel\",\n    \"amount\": 200,\n    \"paidBy\": \"{{userId}}\",\n    \"splitType\": \"percentage\",\n    \"splits\": [\n        { \"user\": \"{{userId1}}\", \"percentage\": 50 },\n        { \"user\": \"{{userId2}}\", \"percentage\": 30 },\n        { \"user\": \"{{userId3}}\", \"percentage\": 20 }\n    ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{groupId}}/expenses",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "groups", "{{groupId}}", "expenses"]
+            },
+            "description": "Create a new expense with percentage split"
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Balances",
+      "item": [
+        {
+          "name": "Get Balances",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{groupId}}/balances",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "groups", "{{groupId}}", "balances"]
+            },
+            "description": "Get balances for a group"
+          },
+          "response": []
+        },
+        {
+          "name": "Simplify Debts",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{groupId}}/simplify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "groups", "{{groupId}}", "simplify"]
+            },
+            "description": "Get simplified debts for a group"
+          },
+          "response": []
+        },
+        {
+          "name": "Settle Debt",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"from\": \"{{userId1}}\",\n    \"to\": \"{{userId2}}\",\n    \"amount\": 50\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/groups/{{groupId}}/settle",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "groups", "{{groupId}}", "settle"]
+            },
+            "description": "Settle a debt between two users"
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
