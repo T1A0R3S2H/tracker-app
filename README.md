@@ -54,7 +54,7 @@ The application supports currency compatibility to ensure consistent expense tra
 
 ### Environment Variables
 
-Create a `.env.local` file in the root directory with the following variables: `MONGO_URI`
+Create a `.env.local` file in the root directory with the following variables: `MONGODB_URI`
 
 
 ## Getting Started
