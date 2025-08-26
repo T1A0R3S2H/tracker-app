@@ -10,6 +10,7 @@ When people share expenses in groups (roommates, trips, events), tracking who ow
 2. Recording expenses with different split types (equal, exact amounts, percentages)
 3. Calculating balances between group members
 4. Simplifying debts to minimize the number of transactions needed for settlement
+5. Supporting currency compatibility across transactions within groups
 
 ## Approach
 
@@ -34,6 +35,15 @@ The debt simplification algorithm uses a greedy approach to minimize the number 
 
 This approach ensures the minimum number of transactions while settling all debts.
 
+### Currency Handling
+
+The application supports currency compatibility to ensure consistent expense tracking:
+
+1. Each group has a default currency (defaults to USD if not specified)
+2. All expenses within a group must use the same currency
+3. The system validates currency compatibility when creating expenses and settlements
+4. Currency information is stored with each transaction for accurate record-keeping
+
 ## Setup Instructions
 
 ### Prerequisites
@@ -47,6 +57,7 @@ This approach ensures the minimum number of transactions while settling all debt
 Create a `.env.local` file in the root directory with the following variables:
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+
 
 ## Getting Started
 
@@ -70,5 +81,15 @@ You can start editing the page by modifying `pages/index.tsx`. The page auto-upd
 
 The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Testing with Postman
 
+Two Postman collections are provided to test the API functionality:
+
+1. `postman_collection.json` - Contains requests for all API endpoints
+2. `postman_collection_given.json` - Contains specific test cases for different expense split scenarios
+
+To use these collections:
+
+1. Import the collections into Postman
+2. Set up environment variables (`baseUrl`, `userId`, `userId1`, `userId2`, `userId3`, `groupId`)
+3. Run the requests in sequence to test the application's functionality
