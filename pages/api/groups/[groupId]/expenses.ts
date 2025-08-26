@@ -21,9 +21,19 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
 
       // Find the group
+      // After finding the group and before creating the expense
       const group = await Group.findById(groupId);
       if (!group) {
         return res.status(404).json({ success: false, message: 'Group not found' });
+      }
+      
+      // Add currency validation
+      const currency = req.body.currency || 'USD';
+      if (group.currency && currency !== group.currency) {
+        return res.status(400).json({
+          success: false,
+          message: `Currency mismatch: Expense currency (${currency}) does not match group currency (${group.currency})`,
+        });
       }
 
       // Ensure paidBy user is a member of the group
@@ -74,9 +84,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
 
       // Create the expense
+      // When creating the expense, include the currency
       const expense = await Expense.create({
         description,
         amount,
+        currency, // Add currency field
         group: groupId,
         paidBy,
         splitType,

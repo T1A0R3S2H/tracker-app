@@ -21,10 +21,14 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
 
       // Find the group
+      // After finding the group and before creating the settlement
       const group = await Group.findById(groupId);
       if (!group) {
         return res.status(404).json({ success: false, message: 'Group not found' });
       }
+      
+      // Add currency validation (use group's currency for settlements)
+      const currency = group.currency || 'USD';
 
       // Ensure both users are members of the group
       if (!group.members.some((member: Types.ObjectId) => member.toString() === from) ||
@@ -68,18 +72,15 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       }
 
       // Create a settlement expense
+      // When creating the settlement expense, include the currency
       const settlementExpense = await Expense.create({
-        description: `Settlement payment`,
-        amount: amount,
+        description: `Settlement payment from ${from} to ${to}`,
+        amount,
+        currency, // Add currency field
         group: groupId,
-        paidBy: from, // The person paying the settlement
+        paidBy: from,
         splitType: 'exact',
-        splits: [
-          {
-            user: to, // The person receiving the settlement
-            amountOwed: amount,
-          },
-        ],
+        splits: [{ user: to, amountOwed: amount }],
         isSettlement: true,
       });
 

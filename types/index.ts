@@ -8,6 +8,7 @@ export interface IUser extends Document {
 export interface IGroup extends Document {
   name: string;
   members: Types.ObjectId[] | IUser[];
+  currency: string; // Added currency field
 }
 
 export interface ISplit {
@@ -19,6 +20,7 @@ export interface ISplit {
 export interface IExpense extends Document {
   description: string;
   amount: number;
+  currency: string; // Added currency field
   group: Types.ObjectId | IGroup;
   paidBy: Types.ObjectId | IUser;
   splitType: 'equal' | 'exact' | 'percentage';
@@ -30,4 +32,5 @@ export interface ITransaction {
   from: Types.ObjectId | IUser;
   to: Types.ObjectId | IUser;
   amount: number;
+  currency: string; // Added currency field
 }

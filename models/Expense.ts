@@ -14,6 +14,7 @@ const ExpenseSchema: Schema = new Schema(
   {
     description: { type: String, required: true },
     amount: { type: Number, required: true },
+    currency: { type: String, required: true, default: 'USD' }, // Added currency field with default
     group: { type: Schema.Types.ObjectId, ref: 'Group', required: true },
     paidBy: { type: Schema.Types.ObjectId, ref: 'User', required: true },
     splitType: {
