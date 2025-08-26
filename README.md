@@ -1,4 +1,8 @@
+
 # Expense Split Tracker
+Demo Video: https://www.loom.com/share/923beb9035dd4120b3916b7f8e683944
+
+---
 
 A full-featured expense splitting application built with Next.js, TypeScript, and MongoDB. This application allows users to create groups, add expenses, and track balances between group members.
 
