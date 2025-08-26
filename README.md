@@ -54,9 +54,7 @@ The application supports currency compatibility to ensure consistent expense tra
 
 ### Environment Variables
 
-Create a `.env.local` file in the root directory with the following variables:
-
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+Create a `.env.local` file in the root directory with the following variables: `MONGO_URI`
 
 
 ## Getting Started
